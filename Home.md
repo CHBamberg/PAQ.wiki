@@ -1,5 +1,7 @@
 # PAQ — modular soundscape survey platform
 
+**Only want to create a survey and check the answers? Start with the [Quick start](Quick-Start).**
+
 PAQ is a **self-hosted web platform for soundscape listening studies**. It collects
 perceived affective quality (PAQ) ratings per ISO/TS 12913-2 Method A (the eight-item
 scale *or* a direct two-dimensional circumplex point), plus optional repertory-grid
@@ -9,14 +11,14 @@ per group, with an admin area and an analysis/export layer.
 
 > **Status: test version.** The repository states that it is not yet cleared for real
 > data collection and lists what must be decided first — see
-> [`README.md`](../../README.md) ("Open points before real data collection") and
-> [`SECURITY_REVIEW.md`](../../SECURITY_REVIEW.md).
+> [`README.md`](https://github.com/CHBamberg/PAQ/blob/main/README.md) ("Open points before real data collection") and
+> [`SECURITY_REVIEW.md`](https://github.com/CHBamberg/PAQ/blob/main/SECURITY_REVIEW.md).
 
 **Stack.** Server code is **PHP 8.1+** (`public/`, `private/lib/`, `private/setup.php`)
 talking to **MySQL 8.4** (SQLite for local tests), with a static HTML + vanilla
-JavaScript frontend and **no build step** ([`README.md`](../../README.md),
-[`INSTALL.md`](../../INSTALL.md)). Python is used only for maintainer scripts
-([`scripts/`](../../scripts)) and the pytest suite ([`tests/`](../../tests)); there is
+JavaScript frontend and **no build step** ([`README.md`](https://github.com/CHBamberg/PAQ/blob/main/README.md),
+[`INSTALL.md`](https://github.com/CHBamberg/PAQ/blob/main/INSTALL.md)). Python is used only for maintainer scripts
+([`scripts/`](https://github.com/CHBamberg/PAQ/blob/main/scripts)) and the pytest suite ([`tests/`](https://github.com/CHBamberg/PAQ/blob/main/tests)); there is
 no Python web application, no `app.py`, and no `routes/` or `db/` package in this
 repository.
 
@@ -44,21 +46,21 @@ repository.
 - **PAQ ratings** follow ISO/TS 12913-2 Method A: eight 5-point agreement items
   (`pleasant`, `vibrant`, `eventful`, `chaotic`, `annoying`, `monotonous`,
   `uneventful`, `calm`) or, alternatively, direct placement of one point on the
-  pleasantness × eventfulness plane ([`README.md`](../../README.md),
-  [`private/modules/paq/module.json`](../../private/modules/paq/module.json)).
+  pleasantness × eventfulness plane ([`README.md`](https://github.com/CHBamberg/PAQ/blob/main/README.md),
+  [`private/modules/paq/module.json`](https://github.com/CHBamberg/PAQ/blob/main/private/modules/paq/module.json)).
 - **ISO coordinates**: `ISOPleasant`/`ISOEventful` are kept in `[-1, +1]` per
   ISO/TS 12913-3, either computed from the items or stored directly in circumplex
-  mode (`paq_iso()` in [`private/lib/core.php`](../../private/lib/core.php),
-  `PAQ_DEFAULT_ANGLES` in [`private/lib/config.php`](../../private/lib/config.php)).
+  mode (`paq_iso()` in [`private/lib/core.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/core.php),
+  `PAQ_DEFAULT_ANGLES` in [`private/lib/config.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/config.php)).
 - **Reporting metadata** required by the standard is stored per session, not asked
   from the browser: source of the judgement (`real` / `recorded` / `virtual`),
   indoor/outdoor, field/laboratory (`paq_iso_metadata()` in
-  [`private/lib/config.php`](../../private/lib/config.php)), plus the Annex A.2
+  [`private/lib/config.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/config.php)), plus the Annex A.2
   participant classification (resident/visitor, lay/expert).
 - **Per-clip context**: each PAQ recording or soundwalk place also collects
   `noticed_sounds` (required multi-select), `comfort` (required 1–5) and optional
   `notes`, stored on `ratings` and exported in `paq_ratings.csv`
-  ([`README.md`](../../README.md)).
+  ([`README.md`](https://github.com/CHBamberg/PAQ/blob/main/README.md)).
 
 ## Repository layout
 
@@ -73,12 +75,12 @@ tests/      pytest suite (API + Playwright browser tests, SQLite + PHP built-in 
 ```
 
 `private/` is deliberately outside the web root; only `public/` is served
-([`INSTALL.md`](../../INSTALL.md), [`ARCHITECTURE.md`](../../ARCHITECTURE.md)).
+([`INSTALL.md`](https://github.com/CHBamberg/PAQ/blob/main/INSTALL.md), [`ARCHITECTURE.md`](https://github.com/CHBamberg/PAQ/blob/main/ARCHITECTURE.md)).
 
 ## Participant flow
 
 The order is fixed; each step is gated by a setting (defaults in
-[`private/config.ini`](../../private/config.ini), overridable per group).
+[`private/config.ini`](https://github.com/CHBamberg/PAQ/blob/main/private/config.ini), overridable per group).
 
 | # | Step | Gate | Notes |
 |---|---|---|---|
@@ -93,9 +95,9 @@ Behaviour that matters when reading the code:
 
 - **Module order** comes from the saved order in Admin → Modules, or the group
   override; clip steps use `platform_clip_steps()`
-  ([`private/lib/platform.php`](../../private/lib/platform.php)).
+  ([`private/lib/platform.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/platform.php)).
 - **Progress bar**: `initModuleProgress()` / `updateClipProgress()` / `setProgress()`
-  in [`public/static/app.js`](../../public/static/app.js) advance the full-width bar
+  in [`public/static/app.js`](https://github.com/CHBamberg/PAQ/blob/main/public/static/app.js) advance the full-width bar
   once per completed recording or module block.
 - **Playback enforcement**: `access.min_play_fraction` and `stimuli.require_full_play`;
   test groups are exempt (`paq_code_is_test()`, and `api.php` relaxes the limits at
@@ -109,7 +111,7 @@ Behaviour that matters when reading the code:
 
 ## Modules
 
-Modules are directories under [`private/modules/`](../../private/modules) discovered by
+Modules are directories under [`private/modules/`](https://github.com/CHBamberg/PAQ/blob/main/private/modules) discovered by
 `platform_modules()`; each has `module.json` (structure, settings schema, `kind`,
 `default_enabled`, `status`) and `texts/<lang>.json`.
 
@@ -125,12 +127,12 @@ Modules are directories under [`private/modules/`](../../private/modules) discov
 | `example_survey` | survey | no | copyable JSON questionnaire template (four question types) | **retired** for new sessions |
 
 - Switching a module off makes the API answer `503 module_disabled` (PAQ) or
-  `400 module not available` ([`public/api.php`](../../public/api.php)).
+  `400 module not available` ([`public/api.php`](https://github.com/CHBamberg/PAQ/blob/main/public/api.php)).
 - Only `status: ready` modules can be enabled; `survey` modules must additionally pass
   `platform_survey_inspect()` (valid `questions`, complete `texts/en.json`).
 - **Module texts** precedence: `public/static/texts.json` → module `texts/<lang>.json`
   → `text_overrides` (DB) → `group_texts` (DB) (`platform_module_texts()`,
-  `platform_merge_texts()` in [`private/lib/platform.php`](../../private/lib/platform.php)).
+  `platform_merge_texts()` in [`private/lib/platform.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/platform.php)).
 
 ## Backend map: files, responsibilities, functions
 
@@ -139,10 +141,10 @@ by the entry points; there is no framework or autoloader.
 
 ### Entry points
 
-**[`public/index.html`](../../public/index.html)** — static shell; loads
+**[`public/index.html`](https://github.com/CHBamberg/PAQ/blob/main/public/index.html)** — static shell; loads
 `static/app.js` as an ES module.
 
-**[`public/api.php`](../../public/api.php)** (541 lines) — the only JSON entry point. It
+**[`public/api.php`](https://github.com/CHBamberg/PAQ/blob/main/public/api.php)** (541 lines) — the only JSON entry point. It
 loads config, applies group and DB overrides, resolves the requested module, and then
 dispatches either to the PAQ switch or to `rgt_serve()` / `survey_serve()`.
 Functions: response helpers `out()` `fail()` `body()` `str_or_null()`; PAQ queries
@@ -150,19 +152,19 @@ Functions: response helpers `out()` `fail()` `body()` `str_or_null()`; PAQ queri
 normalisers `demographics()` `annex_a2()` `visit_purpose_val()`; cross-module linking
 `follow_up_person()` `external_id()`.
 
-**[`public/admin.php`](../../public/admin.php)** (103 lines) — admin controller: login
+**[`public/admin.php`](https://github.com/CHBamberg/PAQ/blob/main/public/admin.php)** (103 lines) — admin controller: login
 gate (`admin_session()`), a **fixed allow-list of 13 POST actions**, CSRF check,
 303-redirect-after-POST, then renders one of eight tabs. It requires
 `private/lib/report.php` but uses none of its functions (the Report tab is an iframe).
 
-**[`public/report.php`](../../public/report.php)** (99 lines) — report/CSV controller:
+**[`public/report.php`](https://github.com/CHBamberg/PAQ/blob/main/public/report.php)** (99 lines) — report/CSV controller:
 same login gate, `embed=1` template surgery for the admin iframe, and a download
 allow-list (`ratings`, `participants`, `rgt_constructs`, `rgt_participants`,
 `survey_long`, plus `survey&module=<id>`).
 
 ### Configuration and shared platform
 
-**[`private/lib/config.php`](../../private/lib/config.php)** (385 lines) — loads and
+**[`private/lib/config.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/config.php)** (385 lines) — loads and
 validates `config.ini` (+ optional `config.local.ini`), exposes terms, angles, clip
 lists, languages and the browser config.
 Entry points: `paq_load_config()`:108, `paq_validate_config()`:212, `paq_apply_group()`:370,
@@ -172,7 +174,7 @@ Entry points: `paq_load_config()`:108, `paq_validate_config()`:212, `paq_apply_g
 `paq_path()`, `paq_read_csv()`, `paq_clips()`, `paq_terms()`, `paq_angles()`,
 `paq_offered_languages()`, `paq_validate_gps()`.
 
-**[`private/lib/core.php`](../../private/lib/core.php)** (477 lines) — database layer and
+**[`private/lib/core.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/core.php)** (477 lines) — database layer and
 study mechanics.
 Database: `paq_db()`:26, `paq_is_sqlite()`, `paq_begin/commit/rollback()`,
 `paq_init_db()`:81 (schema + idempotent legacy migrations). Mechanics:
@@ -184,7 +186,7 @@ limits: `paq_normalise_code()`, `paq_access_codes()`, `paq_code_is_test()`,
 `person_id` across PAQ/RGT/survey), `paq_ip_hash()/paq_ip_allowed()`:439/`paq_ip_record()`,
 `paq_fully_played()`.
 
-**[`private/lib/platform.php`](../../private/lib/platform.php)** (583 lines) — everything
+**[`private/lib/platform.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/platform.php)** (583 lines) — everything
 module-shaped.
 Manifests: `platform_modules()`:13, `platform_survey_inspect()`:38,
 `platform_enabled_modules()`:151, `platform_run_modules_raw()/platform_run_modules()`,
@@ -198,16 +200,16 @@ Manifests: `platform_modules()`:13, `platform_survey_inspect()`:38,
 `platform_clip_ids()`, `platform_clip_ids_raw()`, `platform_audio_info()`:517,
 `platform_store_audio()`:558.
 
-**[`private/lib/security.php`](../../private/lib/security.php)** (437 lines) — HTTP
+**[`private/lib/security.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/security.php)** (437 lines) — HTTP
 security headers (`paq_security_headers()`:29). **The remaining 15 helpers
 (`paq_escape_*`, `paq_sanitize_*`, `paq_get_*/paq_post_*`, `paq_get_json_input`) are
 never called** — the API validates inline instead
-([`SECURITY_REVIEW.md`](../../SECURITY_REVIEW.md)).
+([`SECURITY_REVIEW.md`](https://github.com/CHBamberg/PAQ/blob/main/SECURITY_REVIEW.md)).
 
 ### PAQ module (inside `api.php`)
 
 The PAQ session lifecycle is implemented directly in
-[`public/api.php`](../../public/api.php): `POST session` creates the participant row and
+[`public/api.php`](https://github.com/CHBamberg/PAQ/blob/main/public/api.php): `POST session` creates the participant row and
 the presentation plan, `GET next` returns the next unrated recording, `POST play` logs
 playback events, `POST response` validates and stores one recording, `POST comment` and
 `POST interview` store the clip-step extras. Validation lives in the switch arms rather
@@ -217,25 +219,25 @@ range against the manifest, `noticed_sounds` whitelist, notes length, GPS saniti
 
 ### RGT module
 
-**[`private/lib/rgt.php`](../../private/lib/rgt.php)** (225 lines) — domain logic: triad
+**[`private/lib/rgt.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/rgt.php)** (225 lines) — domain logic: triad
 design `rgt_triad_design()`, `rgt_greedy_cover()`, `rgt_plan_triads()`; stopping rule
 `rgt_trailing_not_new()`/`rgt_stop_reason()`; repetition check `rgt_text_sim()`,
 `rgt_cosine()`, `rgt_check_repetition()`; helpers `rgt_clips_fully_played()`,
 `rgt_public_config()`.
 
-**[`private/lib/rgt_api.php`](../../private/lib/rgt_api.php)** (303 lines) — route
+**[`private/lib/rgt_api.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/rgt_api.php)** (303 lines) — route
 handlers behind `rgt_serve()`:103 plus session helpers (`rgt_participant()`,
 `rgt_next_triad()`, `rgt_earlier_constructs()`, `rgt_vector()`, interviewer check
 `rgt_interviewer_ok()`).
 
-**[`private/lib/rgt_report.php`](../../private/lib/rgt_report.php)** (304 lines) — RGT
+**[`private/lib/rgt_report.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/rgt_report.php)** (304 lines) — RGT
 analysis and page: `rgt_report_load()`, `rgt_report_analysis()`, `rgt_session_info()`,
 `rgt_session_flags()`, `rgt_report_html()`, and the two exports `rgt_export_constructs()`,
 `rgt_export_participants()`.
 
 ### Generic questionnaire modules
 
-**[`private/lib/survey_api.php`](../../private/lib/survey_api.php)** (435 lines) —
+**[`private/lib/survey_api.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/survey_api.php)** (435 lines) —
 `survey_serve()`:216 plus helpers `survey_public_config()`, `survey_session()`,
 `survey_presentation()`, `survey_fully_played()`, `survey_count_remaining()`,
 `survey_next_item()` (also serves clip-less "standalone" questionnaires),
@@ -243,12 +245,12 @@ analysis and page: `rgt_report_load()`, `rgt_report_analysis()`, `rgt_session_in
 
 ### Admin and authentication
 
-**[`private/lib/adminauth.php`](../../private/lib/adminauth.php)** (63 lines) — one shared
+**[`private/lib/adminauth.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/adminauth.php)** (63 lines) — one shared
 password for `admin.php` and `report.php`: `admin_session()`, `admin_logged_in()`,
 `admin_csrf()`, `admin_csrf_ok()`, `admin_logout()`, `admin_try_login()`,
 `admin_login_page()`; session lifetime `ADMIN_LOGIN_S = 7200`:7.
 
-**[`private/lib/admin.php`](../../private/lib/admin.php)** (536 lines) — admin actions and
+**[`private/lib/admin.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/admin.php)** (536 lines) — admin actions and
 tab rendering: `adm_save_settings()`, `adm_save_modules()`, `adm_clip_action()`,
 `adm_save_terms()`, `adm_save_texts()`, validation helpers
 (`adm_shown_defs()`, `adm_clip_step_error()`, `adm_clips()`, `adm_clip_modules()`,
@@ -256,14 +258,14 @@ tab rendering: `adm_save_settings()`, `adm_save_modules()`, `adm_clip_action()`,
 `adm_page_overview()`, `adm_page_settings()`, `adm_page_modules()`, `adm_page_clips()`,
 `adm_page_terms()`, `adm_page_texts()`), escaping `adm_h()`.
 
-**[`private/lib/admin_groups.php`](../../private/lib/admin_groups.php)** (229 lines) —
+**[`private/lib/admin_groups.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/admin_groups.php)** (229 lines) —
 the Groups tab and per-group overrides: `adm_group_action()` (modules/settings/texts/
 clips), `adm_group_admin_action()` (add/edit/delete codes),
 `adm_page_groups()`/`adm_page_group()`, `adm_register_clip()`, `adm_study_texts()`.
 
 ### Report layer
 
-**[`private/lib/report.php`](../../private/lib/report.php)** (699 lines) — read-only
+**[`private/lib/report.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/report.php)** (699 lines) — read-only
 analysis used by the report page and all PAQ/survey CSV exports.
 Statistics: `paq_mean()`, `paq_sd()`, `paq_median()`, `paq_r()`, `paq_group_names()`.
 Loading/flags: `paq_load_all()`, `paq_flags()`:90 (plausibility flags, never
@@ -274,17 +276,17 @@ auto-exclusion), `paq_repeat_diff()`. Report: `paq_report_data()`:144,
 `paq_interview_seconds()`, `paq_comments()`, `paq_export_ratings()`:400,
 `paq_export_participants()`, `survey_export_csv()`, `survey_export_long_csv()`.
 
-**[`private/setup.php`](../../private/setup.php)** (460 lines) — CLI-only installer,
+**[`private/setup.php`](https://github.com/CHBamberg/PAQ/blob/main/private/setup.php)** (460 lines) — CLI-only installer,
 checker and migrator (details in [Storage and migrations](#storage-and-migrations)).
 
 ### Frontend
 
-**[`public/static/app.js`](../../public/static/app.js)** (1157 lines) — consent,
+**[`public/static/app.js`](https://github.com/CHBamberg/PAQ/blob/main/public/static/app.js)** (1157 lines) — consent,
 demographics, listening situation, volume, instructions, PAQ items and the circumplex
 SVG, clip steps, progress bar, session resume, language switching.
-**[`public/static/survey.js`](../../public/static/survey.js)** (205 lines) — generic
+**[`public/static/survey.js`](https://github.com/CHBamberg/PAQ/blob/main/public/static/survey.js)** (205 lines) — generic
 renderer for `kind: "survey"` questions.
-**[`public/static/rgt.js`](../../public/static/rgt.js)** (268 lines) — RGT triadic flow.
+**[`public/static/rgt.js`](https://github.com/CHBamberg/PAQ/blob/main/public/static/rgt.js)** (268 lines) — RGT triadic flow.
 
 ## API routes
 
@@ -312,18 +314,18 @@ module, `?module=` (only with `r=config`) or `module` in a `session` body, then
 
 Module-specific dispatchers add their own route sets:
 
-- **RGT** ([`private/lib/rgt_api.php`](../../private/lib/rgt_api.php)): `config`,
+- **RGT** ([`private/lib/rgt_api.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/rgt_api.php)): `config`,
   `health`, `access`, `session`, `state`, `next`, `play`, `response`, and
   `judgement` (interviewer only).
-- **Questionnaires** ([`private/lib/survey_api.php`](../../private/lib/survey_api.php)):
+- **Questionnaires** ([`private/lib/survey_api.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/survey_api.php)):
   `config`, `access`, `state`, `next`, `play`, `session`, `response` — **no**
   `interview`, `comment` or `judgement`.
 
 ## Storage and migrations
 
-Two schema files describe the same 26 tables: [`private/schema.mysql.sql`](../../private/schema.mysql.sql)
+Two schema files describe the same 26 tables: [`private/schema.mysql.sql`](https://github.com/CHBamberg/PAQ/blob/main/private/schema.mysql.sql)
 (production, explicit foreign keys, `utf8mb4`) and
-[`private/schema.sqlite.sql`](../../private/schema.sqlite.sql) (tests; foreign keys only
+[`private/schema.sqlite.sql`](https://github.com/CHBamberg/PAQ/blob/main/private/schema.sqlite.sql) (tests; foreign keys only
 enforced with `PRAGMA foreign_keys = ON`).
 
 | Area | Tables | Purpose |
@@ -336,7 +338,7 @@ enforced with `PRAGMA foreign_keys = ON`).
 | Questionnaires | `survey_sessions`, `survey_presentations`, `survey_play_events`, `survey_answers` | one row per module run, per recording, per playback event, per answer |
 | Content/config | `settings`, `text_overrides`, `paq_terms`, `group_settings`, `group_texts`, `group_clips` | DB override layer on top of `config.ini`, module text files and `paq_terms.csv` |
 
-**Migration policy.** `paq_init_db()` ([`private/lib/core.php`](../../private/lib/core.php))
+**Migration policy.** `paq_init_db()` ([`private/lib/core.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/core.php))
 creates missing tables and adds missing columns idempotently; it is called from
 `setup.php` and on every admin request. `private/setup.php` additionally performs the
 larger upgrades: adding `person_id`/`external_id`, `comments`, ISO A.2/A.3 metadata,
@@ -359,7 +361,7 @@ foreign key to `participants`.
 
 ## Configuration
 
-Baseline defaults live in [`private/config.ini`](../../private/config.ini); local
+Baseline defaults live in [`private/config.ini`](https://github.com/CHBamberg/PAQ/blob/main/private/config.ini); local
 development overrides go in an untracked `private/config.local.ini`. Settings declared
 by module manifests are edited in the admin area and stored in the database.
 
@@ -402,9 +404,9 @@ overrides), **Groups** (create/edit/delete invitation codes, `max_uses`, `valid_
 `test`, and per-group overrides for modules, settings, recordings and texts) and
 **Report** (embedded `report.php`).
 
-Command-line administration ([`private/setup.php`](../../private/setup.php),
-[`private/backup.php`](../../private/backup.php),
-[`private/import_paq.php`](../../private/import_paq.php)):
+Command-line administration ([`private/setup.php`](https://github.com/CHBamberg/PAQ/blob/main/private/setup.php),
+[`private/backup.php`](https://github.com/CHBamberg/PAQ/blob/main/private/backup.php),
+[`private/import_paq.php`](https://github.com/CHBamberg/PAQ/blob/main/private/import_paq.php)):
 
 | Command | Effect |
 |---|---|
@@ -423,15 +425,15 @@ Command-line administration ([`private/setup.php`](../../private/setup.php),
   groups, PAQ overview, questionnaire overview, demographics, plausibility checks, and
   results including a circumplex plot that shows both item-projected diamonds and direct
   circumplex points. `report.php?module=rgt` renders the RGT report. Templates:
-  [`private/report_template.html`](../../private/report_template.html) and
-  [`private/rgt_report_template.html`](../../private/rgt_report_template.html).
+  [`private/report_template.html`](https://github.com/CHBamberg/PAQ/blob/main/private/report_template.html) and
+  [`private/rgt_report_template.html`](https://github.com/CHBamberg/PAQ/blob/main/private/rgt_report_template.html).
 - **Filters** (`include test groups`, group checkboxes) apply consistently to every KPI,
   results block, and download link; test groups are excluded by default.
 - **Downloads**: `paq_ratings.csv`, `paq_participants.csv`, `survey_<id>.csv`,
   `survey_long.csv`, `rgt_constructs.csv`, `rgt_participants.csv`. Cells beginning with
   `=`, `+`, `-` or `@` are neutralised by `paq_csv_safe()`.
 - **CLI**: `php private/report.php ratings|participants|summary` reuses the same export
-  functions; [`scripts/export.py`](../../scripts/export.py) turns a backup dump into
+  functions; [`scripts/export.py`](https://github.com/CHBamberg/PAQ/blob/main/scripts/export.py) turns a backup dump into
   `ratings_long.csv` (+ `participants.csv`) for external analysis such as Soundscapy.
 - **Plausibility flags** are computed for review and never auto-exclude a session;
   exclusion is an explicit CLI action.
@@ -459,16 +461,16 @@ Command-line administration ([`private/setup.php`](../../private/setup.php),
   (`access.max_sessions_per_ip_hour`), `max_uses` and `valid_until` per group code.
   Both the advisory `start_check` and the enforcing check at session creation are
   skipped for test groups.
-- **Test suite evidence**: [`tests/test_sql_injection.py`](../../tests/test_sql_injection.py),
-  [`tests/test_security_headers.py`](../../tests/test_security_headers.py),
-  [`tests/test_input_validation.py`](../../tests/test_input_validation.py), plus
-  [`scripts/sqlscan.py`](../../scripts/sqlscan.py) as an ad-hoc audit.
+- **Test suite evidence**: [`tests/test_sql_injection.py`](https://github.com/CHBamberg/PAQ/blob/main/tests/test_sql_injection.py),
+  [`tests/test_security_headers.py`](https://github.com/CHBamberg/PAQ/blob/main/tests/test_security_headers.py),
+  [`tests/test_input_validation.py`](https://github.com/CHBamberg/PAQ/blob/main/tests/test_input_validation.py), plus
+  [`scripts/sqlscan.py`](https://github.com/CHBamberg/PAQ/blob/main/scripts/sqlscan.py) as an ad-hoc audit.
 
 ## Deployment
 
 Production target: Apache with `.htaccess`, PHP 8.1+ with `pdo_mysql` and `mbstring`,
-MySQL 8.4. The documented path ([`INSTALL.md`](../../INSTALL.md),
-[`deploy.sh`](../../deploy.sh)) is:
+MySQL 8.4. The documented path ([`INSTALL.md`](https://github.com/CHBamberg/PAQ/blob/main/INSTALL.md),
+[`deploy.sh`](https://github.com/CHBamberg/PAQ/blob/main/deploy.sh)) is:
 
 1. Create the database and a dedicated user.
 2. Clone the repository **outside** the web root and point the deploy configuration at
@@ -477,7 +479,7 @@ MySQL 8.4. The documented path ([`INSTALL.md`](../../INSTALL.md),
 4. Run `bash deploy.sh` — it copies `public/`, writes the private-path include and runs
    `setup.php`.
 5. Set the admin password and create the first group code.
-6. Build the clip CSV ([`scripts/make_clips_csv.py`](../../scripts/make_clips_csv.py)) and
+6. Build the clip CSV ([`scripts/make_clips_csv.py`](https://github.com/CHBamberg/PAQ/blob/main/scripts/make_clips_csv.py)) and
    upload audio, then confirm `setup.php` reports no `FAIL` and the health route answers `ok`.
 
 Operational notes: the clip set cannot change once sessions exist (reset the data
@@ -485,7 +487,7 @@ first); updating is `git pull` → post-merge hook → `deploy.sh`, and `git cle
 **not** be used on the server because it deletes ignored server files; re-run `setup.php`
 after a pull that adds tables. `public/audio/` must be writable for uploads. The RGT
 repetition check needs an optional local embedding model (~160 MB) that is not in git
-([`scripts/fetch_assets.py`](../../scripts/fetch_assets.py)); without it the check falls
+([`scripts/fetch_assets.py`](https://github.com/CHBamberg/PAQ/blob/main/scripts/fetch_assets.py)); without it the check falls
 back to text similarity.
 
 ## Testing
@@ -496,7 +498,7 @@ playwright install chromium
 python -m pytest tests/ -q
 ```
 
-[`tests/conftest.py`](../../tests/conftest.py) builds a throwaway installation per test
+[`tests/conftest.py`](https://github.com/CHBamberg/PAQ/blob/main/tests/conftest.py) builds a throwaway installation per test
 module: it copies `public/` and `private/` to a temp directory, writes a SQLite
 `config.local.ini`, creates dummy clips and access codes, runs `setup.php` and serves the
 copy with `php -S`. Every test that uses the `env` fixture therefore needs PHP 8.1+
@@ -523,28 +525,28 @@ MySQL, so a MySQL-specific regression would not be caught; and the security revi
 
 | Category | Item | Evidence |
 |---|---|---|
-| Implemented | PAQ in both response formats, per-clip context fields, progress bar, comment/interview/PRSS/ROS clip steps, generic JSON questionnaires, RGT (triads), reports and CSV exports, admin area with group overrides | [`README.md`](../../README.md), [`ARCHITECTURE.md`](../../ARCHITECTURE.md) |
-| Implemented but off by default | every clip-step module, RGT, the `[attention]` repeats, GPS stamping, credits | module manifests; [`private/config.ini`](../../private/config.ini) |
-| **Retired** | `example_survey` standalone "Short Context Questionnaire": excluded from new sessions (`status: "retired"`), but historical sessions still resume and export; its questions moved into listening-situation intake (`visit_purpose`) and per-clip PAQ (`noticed_sounds`, `comfort`, `notes`) | [`private/modules/example_survey/module.json`](../../private/modules/example_survey/module.json), [`ARCHITECTURE.md`](../../ARCHITECTURE.md) |
-| Legacy compatibility code | in-progress sessions created before the questionnaire redesign keep their old module order (`session_modules` only for snapshots without the new marker); survey rows without `presentation_id` still export | [`private/lib/survey_api.php`](../../private/lib/survey_api.php), [`private/lib/report.php`](../../private/lib/report.php) |
-| Unfinished / not implemented | RGT rating stage (constructs on recordings), conditional branching in questionnaires, questionnaire questions as clip steps, one installation serving several studies | [`ARCHITECTURE.md`](../../ARCHITECTURE.md) "Not done yet" |
-| Dead code | 15 unused helpers in [`private/lib/security.php`](../../private/lib/security.php), `platform_active_module()`, `adm_survey_clip_error()`, `rgt_h()`; an unused `report.php` include in `admin.php`; a defensive `is_practice` lookup for a column no schema has | code search, [`SECURITY_REVIEW.md`](../../SECURITY_REVIEW.md) |
-| Prototype values | `config_version`, clip duration, attention thresholds, RGT thresholds, credit/consent wording are marked `TEST` or placeholder | [`README.md`](../../README.md) "Open points", [`private/config.ini`](../../private/config.ini) |
-| Documented as plan but shipped | visual progress bar, free-text comment module, direct circumplex rating, soundwalk mode — described as upcoming in [`FEATURES.md`](../../FEATURES.md) (dated roadmap) yet present in the code | [`FEATURES.md`](../../FEATURES.md) vs [`public/static/app.js`](../../public/static/app.js), [`private/lib/config.php`](../../private/lib/config.php) |
+| Implemented | PAQ in both response formats, per-clip context fields, progress bar, comment/interview/PRSS/ROS clip steps, generic JSON questionnaires, RGT (triads), reports and CSV exports, admin area with group overrides | [`README.md`](https://github.com/CHBamberg/PAQ/blob/main/README.md), [`ARCHITECTURE.md`](https://github.com/CHBamberg/PAQ/blob/main/ARCHITECTURE.md) |
+| Implemented but off by default | every clip-step module, RGT, the `[attention]` repeats, GPS stamping, credits | module manifests; [`private/config.ini`](https://github.com/CHBamberg/PAQ/blob/main/private/config.ini) |
+| **Retired** | `example_survey` standalone "Short Context Questionnaire": excluded from new sessions (`status: "retired"`), but historical sessions still resume and export; its questions moved into listening-situation intake (`visit_purpose`) and per-clip PAQ (`noticed_sounds`, `comfort`, `notes`) | [`private/modules/example_survey/module.json`](https://github.com/CHBamberg/PAQ/blob/main/private/modules/example_survey/module.json), [`ARCHITECTURE.md`](https://github.com/CHBamberg/PAQ/blob/main/ARCHITECTURE.md) |
+| Legacy compatibility code | in-progress sessions created before the questionnaire redesign keep their old module order (`session_modules` only for snapshots without the new marker); survey rows without `presentation_id` still export | [`private/lib/survey_api.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/survey_api.php), [`private/lib/report.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/report.php) |
+| Unfinished / not implemented | RGT rating stage (constructs on recordings), conditional branching in questionnaires, questionnaire questions as clip steps, one installation serving several studies | [`ARCHITECTURE.md`](https://github.com/CHBamberg/PAQ/blob/main/ARCHITECTURE.md) "Not done yet" |
+| Dead code | 15 unused helpers in [`private/lib/security.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/security.php), `platform_active_module()`, `adm_survey_clip_error()`, `rgt_h()`; an unused `report.php` include in `admin.php`; a defensive `is_practice` lookup for a column no schema has | code search, [`SECURITY_REVIEW.md`](https://github.com/CHBamberg/PAQ/blob/main/SECURITY_REVIEW.md) |
+| Prototype values | `config_version`, clip duration, attention thresholds, RGT thresholds, credit/consent wording are marked `TEST` or placeholder | [`README.md`](https://github.com/CHBamberg/PAQ/blob/main/README.md) "Open points", [`private/config.ini`](https://github.com/CHBamberg/PAQ/blob/main/private/config.ini) |
+| Documented as plan but shipped | visual progress bar, free-text comment module, direct circumplex rating, soundwalk mode — described as upcoming in [`FEATURES.md`](https://github.com/CHBamberg/PAQ/blob/main/FEATURES.md) (dated roadmap) yet present in the code | [`FEATURES.md`](https://github.com/CHBamberg/PAQ/blob/main/FEATURES.md) vs [`public/static/app.js`](https://github.com/CHBamberg/PAQ/blob/main/public/static/app.js), [`private/lib/config.php`](https://github.com/CHBamberg/PAQ/blob/main/private/lib/config.php) |
 
 ## Known documentation inconsistencies
 
 These are worth fixing when the docs are next touched (they are historical, not code
 defects):
 
-- **PHP version**: [`INSTALL.md`](../../INSTALL.md) requires 8.1+, while
-  [`ARCHITECTURE.md`](../../ARCHITECTURE.md) states the production server runs 8.0.30 and
+- **PHP version**: [`INSTALL.md`](https://github.com/CHBamberg/PAQ/blob/main/INSTALL.md) requires 8.1+, while
+  [`ARCHITECTURE.md`](https://github.com/CHBamberg/PAQ/blob/main/ARCHITECTURE.md) states the production server runs 8.0.30 and
   asks to avoid 8.1+ syntax.
-- **Roadmap vs reality**: [`FEATURES.md`](../../FEATURES.md) (status 2026-11-30) still
+- **Roadmap vs reality**: [`FEATURES.md`](https://github.com/CHBamberg/PAQ/blob/main/FEATURES.md) (status 2026-11-30) still
   lists the progress bar, the comment module, the circumplex format and the survey
   builder as planned or partial; all four are implemented.
 - **Language list**: `ARCHITECTURE.md` says the admin only exposes `de`/`en`, while
-  [`private/modules/core/module.json`](../../private/modules/core/module.json) already
+  [`private/modules/core/module.json`](https://github.com/CHBamberg/PAQ/blob/main/private/modules/core/module.json) already
   lists `de`, `en`, `it`.
 - **Soundwalk**: described as a future module kind in `FEATURES.md`, but implemented as
   a mode (`[soundwalk] mode = clip|soundwalk`); no `soundwalk` module directory exists.
@@ -553,13 +555,13 @@ defects):
 
 ## Further reading
 
-- [`README.md`](../../README.md) — feature overview, participant steps, open points
+- [`README.md`](https://github.com/CHBamberg/PAQ/blob/main/README.md) — feature overview, participant steps, open points
   before real data collection.
-- [`ARCHITECTURE.md`](../../ARCHITECTURE.md) — layers, settings precedence, schema
+- [`ARCHITECTURE.md`](https://github.com/CHBamberg/PAQ/blob/main/ARCHITECTURE.md) — layers, settings precedence, schema
   inventory, report architecture, "not done yet".
-- [`FEATURE_NOTES.md`](../../FEATURE_NOTES.md) — per-feature implementation notes and
+- [`FEATURE_NOTES.md`](https://github.com/CHBamberg/PAQ/blob/main/FEATURE_NOTES.md) — per-feature implementation notes and
   acceptance criteria (historical).
-- [`FEATURES.md`](../../FEATURES.md) — dated roadmap with effort estimates.
-- [`INSTALL.md`](../../INSTALL.md) — installation and update procedure.
-- [`SECURITY_REVIEW.md`](../../SECURITY_REVIEW.md) — security review, including the
+- [`FEATURES.md`](https://github.com/CHBamberg/PAQ/blob/main/FEATURES.md) — dated roadmap with effort estimates.
+- [`INSTALL.md`](https://github.com/CHBamberg/PAQ/blob/main/INSTALL.md) — installation and update procedure.
+- [`SECURITY_REVIEW.md`](https://github.com/CHBamberg/PAQ/blob/main/SECURITY_REVIEW.md) — security review, including the
   statement that most of `security.php` is unused library code.
